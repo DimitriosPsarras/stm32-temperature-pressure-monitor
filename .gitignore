@@ -1,0 +1,24 @@
+# Keil build output and local IDE settings
+Objects/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.uvoptx
+*.base@*
+
+# ST-LINK installer bundles from the coursework folders
+en.stsw-link009/
+en.stsw-link009.zip
+st-link_drivers/
+/03-bmp280-spi-monitor/src/st-link/
+/03-bmp280-spi-monitor/src/amd64/
+/03-bmp280-spi-monitor/src/x86/
+
+# Local Keil pack files and course-supplied drivers
+/*/src/RTE/
+/02-uart-and-interrupts/src/drivers/
+/03-bmp280-spi-monitor/src/drivers/
+
+# Operating system files
+Thumbs.db
+.DS_Store
