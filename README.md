@@ -12,6 +12,19 @@ The application reads air pressure and temperature from a Bosch BMP280, calculat
 - **BMP280 SPI transactions.** [`bpm280.c`](03-bmp280-spi-monitor/src/bpm280.c) controls chip select in software, implements the sensor's read/write address framing, and reads all six pressure and temperature bytes in a single burst. It reads the factory calibration coefficients and applies the datasheet's compensation formulas to the raw ADC readings.
 - **Application logic.** [`main.c`](03-bmp280-spi-monitor/src/main.c) coordinates measurement scheduling, sensor settings, UART commands, and alerts. [`touch_button.c`](03-bmp280-spi-monitor/src/touch_button.c) provides a separate GPIO interrupt callback for the touch input.
 
+### Firmware bring-up
+
+On startup, the firmware reads the BMP280 chip ID over SPI and prints it over UART. The application proceeds only if the ID is **`0x58`**. During operation, UART reports temperature, pressure, and relative altitude. The timer schedules reports every **1 s in active mode** and **5 s in eco mode**.
+
+| Signal | STM32 pin |
+| --- | --- |
+| SPI2 SCK | PB13 |
+| SPI2 MISO | PB14 |
+| SPI2 MOSI | PB15 |
+| BMP280 chip select | PA8 |
+
+The [Lab 03 report](03-bmp280-spi-monitor/docs/report_03.pdf) documents the team's sensor interface and firmware design. The pin mapping and startup check above come from the firmware.
+
 ### Hardware references
 
 | Reference | Where it informed the implementation |
