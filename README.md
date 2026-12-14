@@ -53,4 +53,4 @@ Open the `.uvprojx` for one lab at a time. The projects are configured for **Arm
 
 ## Authors
 
-**Katerina Almpani** and **Dimitrios Psarras** · Microprocessors and Peripherals, 2026
+**Katerina Almpani** and **Dimitrios Psarras** · Microprocessors and Peripherals, May 2026
